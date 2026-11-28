@@ -3,6 +3,6 @@
 
 ![Screenshot of Finding Pi](finding-pi.png)
 </div>
-<p>I've been intrigued with the value of Pi ever since I was first introduced to the term in my Trigonometry class back in High School. The fact that it was a non-repeating, irrational number spawned my curiosity.</p><p>Sometime later I found a very simple formula, something that I could program a calculator to generate, using an infinite summation of alternating signed odd number fractions, ie. 4 x ( 1 - 1/3 + 1/5 - 1/7...) using the Gregory-Leibniz series.</p>
+<p>I've been intrigued with the value of Pi ever since I was first introduced to the term in my Trigonometry class back in High School. The fact that it was a non-repeating, irrational number spawned my curiosity.</p><p>Sometime later I found a very simple formula, something that I could easily program a calculator to perform, doing an infinite summation of alternating signed odd number fractions, ie. 4 x ( 1 - 1/3 + 1/5 - 1/7...) using the Gregory-Leibniz series.</p>
 <p>This utilizes the arctan function to derive the value of pi, where arctan(x) = x - x^3/3 + x^5/5 - x^7/7 + … and arctan(1) = pi/4. Solving for pi we get pi = 4 * arctan(1) or the formula stated earlier.</p>
 <p>While the formula is remarkably simple, it converges extremely slowly. Because each new term shrinks so gradually, you must add roughly 500 terms just to get \(\pi \) accurate to two decimal places (\(3.14\)), and around 5 billion terms to reach 10 decimal places.</p>
