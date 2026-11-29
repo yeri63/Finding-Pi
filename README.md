@@ -3,7 +3,7 @@
 
 ![Screenshot of Finding Pi](finding-pi.png)
 </div>
-<p>I've been intrigued with the value of Pi ever since I was first introduced to the term in my Trigonometry class back in High School. The fact that it was a non-repeating, irrational number spawned my curiosity.</p><p>Sometime later I found a very simple formula, something that could easily be programed in a calculator to perform by using the Taylor series expansion of the inverse tangent function, otherwise known as the Leibniz series.</p>
+<p>I've been intrigued with the value of Pi ever since I was first introduced to the term in my Trigonometry class back in High School. The fact that it was a non-repeating, irrational number spawned my curiosity.</p><p>Sometime later I found a very simple formula, something that could easily be programed in a calculator to generate using the Taylor series expansion of the inverse tangent function, otherwise known as the Leibniz series.</p>
 
 $$ arctan(x) = x - \frac{x^3}{3} + \frac{x^5}{5} - \frac{x^7}{7} + … $$
 $$ arctan(1) = \frac{pi}{4} = 1 - \frac{1}{3} + \frac{1}{5} - \frac{1}{7} + …$$
