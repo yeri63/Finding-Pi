@@ -1,51 +1,70 @@
 PROGRAM LIST
 
 *** P0
-
-     MAC π GSBP5 MinF 
-     "Finding π " PAUSE
+     MAC                         ; Clear all memory.
+     π GSBP5 MinF                ; Save pi to 7 sig digits in M0F.
+     "Finding π " PAUSE          ; Display program title.
 
 *** P1
-
      GSBP0 
      "Leibniz " PAUSE 
      1 Min01 4
-LBL0 Min1F ÷ MR01 = M+00 
+
+LBL0 
+     Min1F ÷ MR01 = M+00 
      1 M+2F 
      MR00 FIX9 "#" MR2F 
      MR00 GSBP5 x=F GOTO1 
      2 M+01 
      MR1F ± GOTO0
-LBL1 PAUSE " AR2F steps"
+
+LBL1 
+     PAUSE " AR2F steps"
 
 *** P2
+     GSBP0                       ; Display program title and initialize memory.
+     "SternBrocot" PAUSE         ; Display Pi method.
+     RAD                         ; Force Radian mode.
+     3 Min00                     ; a = 3 (lower num)
+     1 Min01                     ; b = 1 (lower den)
+     4 Min02                     ; c = 4 (upper num)
+     1 Min03                     ; d = 1 (upper den)
+     9 Min06                     ; Initial best_error = 9
 
-     GSBP0 
-     "SternBrocot" PAUSE 
-     RAD 3 Min00 
-     1 Min01 
-     4 Min02 
-     1 Min03 
-     9 Min06
-LBL1 1 M+2F 
-     MR00 + MR02 = Min04 
-     MR01 + MR03 = Min05 
-     ( MR04 ÷ MR05 ) sin Min07 
-     MR07 ABS − MR06 = x≥0 GOTO2 
-     MR07 ABS Min06 
-     MR04 ÷ MR05 = Min08 
-     "#" MR2F 
-     MR08 GSBP5 x=F GOTO4
-LBL2 MR07 x≥0 GOTO3 
-     MR04 Min02 
-     MR05 Min03 GOTO1
-LBL3 MR04 Min00 
-     MR05 Min01 GOTO1
-LBL4 " AR2F steps" HLT 
-     " AR04 / AR05 "
+LBL1 
+     1 M+2F                      ; Update step counter in M2F.
+     MR00 + MR02 = Min04         ; m_num = a + c 
+     MR01 + MR03 = Min05         ; m_den = b + d
+
+     ( MR04 ÷ MR05 ) sin Min07   ; Compute sin(mediant) once and store in M07.
+
+     MR07 ABS − MR06 =           ; |sin(mediant)| - best_error
+     x≥0 GOTO2                   ; Skip display if >= best_error
+
+     MR07 ABS Min06              ; Update new smallest |sin(mediant)| in M06.
+     MR04 ÷ MR05 = Min08         ; Save current value of Pi in M08.
+     "#"                         ; Display current value of Pi.
+     MR2F                        ; Display current step if HLT was pressed.
+     MR08 GSBP5                  ; Reduce Pi to 7 sig digits.
+     x=F GOTO4                   ; Compare to Pi to target, and exit when they match.
+
+LBL2 
+     MR07 x≥0 GOTO3              ; If sin(mediant) >= 0 (mediant <= pi), jump to LBL3.
+                                 ; Update upper bound.
+     MR04 Min02                  ; c = m_num
+     MR05 Min03                  ; d = m_den
+     GOTO1
+
+LBL3                             ; Update lower bound.
+     MR04 Min00                  ; a = m_num
+     MR05 Min01                  ; b = m_den
+     GOTO1 
+
+LBL4                             ; Exit and display results.
+     " AR2F steps" HLT           ; Show number of steps to reach Pi.
+     " AR04 / AR05 "             ; Show fraction equivalent of Pi.
 
 *** P3
-
      GSBP0 
      "Nilakantha" PAUSE 
      2 Min01 
@@ -74,5 +93,5 @@ LBL1 PAUSE " AR2F steps"
 
 *** P5
 
-     × 10000000 = 
-     INT ÷ 10000000 =
+     × 10000000 =                ; FRAC function to save only 7 sig digits.
+     INT ÷ 10000000 =            ; Replaces broken FRAC on calculator emulator.
