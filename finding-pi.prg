@@ -9,8 +9,8 @@ PROGRAM LIST
 *** P1
      GSBP0                       ; Display program title and initialize memory.
      "Leibniz " PAUSE            ; Display Pi method.
-     4 Min01                     ; Initial alternating numerator = +4 in M01.
      1 Min02                     ; Initial odd denominator = 1 in M02.
+     4                           ; Initial alternating numerator = 4 in M01.
 
 LBL0                             ; Start of loop.
      Min01 ÷ MR02 = M+00         ; Add (+/- 4 / n) to running Pi sum in M00.
