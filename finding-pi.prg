@@ -2,24 +2,29 @@ PROGRAM LIST
 
 *** P0
      MAC                         ; Clear all memory.
-     π GSBP5 MinF                ; Save pi to 7 sig digits in M0F.
-     "Finding π " PAUSE          ; Display program title.
+     π GSBP5                     ; Set Pi to 7 sig digits.
+     MinF                        ; Save target Pi in M0F.
+     "Piece of π " PAUSE         ; Display program title.
 
 *** P1
-     GSBP0 
-     "Leibniz " PAUSE 
-     1 Min01 4
+     GSBP0                       ; Display program title and initialize memory.
+     "Leibniz " PAUSE            ; Display Pi method.
+     4 Min01                     ; Initial alternating numerator = +4 in M01.
+     1 Min02                     ; Initial odd denominator = 1 in M02.
 
-LBL0 
-     Min1F ÷ MR01 = M+00 
-     1 M+2F 
-     MR00 FIX9 "#" MR2F 
-     MR00 GSBP5 x=F GOTO1 
-     2 M+01 
-     MR1F ± GOTO0
+LBL0                             ; Start of loop.
+     Min01 ÷ MR02 = M+00         ; Add (+/- 4 / n) to running Pi sum in M00.
+     1 M+1F                      ; Update step counter.
+     MR00 FIX9 "#"               ; Display current value of Pi.
+     MR1F                        ; Display current step if HLT button was pressed.
+     MR00 GSBP5                  ; Reduce Pi to 7 sig digits.
+     x=F GOTO1                   ; Compare to Pi to target, and exit when they match.
+     2 M+02                      ; Store next odd denominator in M02.
+     MR01 ±                      ; Flip sign of numerator.
+     GOTO0                       ; Repeat loop.
 
 LBL1 
-     PAUSE " AR2F steps"
+     PAUSE " AR1F steps"         ; Display number of steps to reach Pi.
 
 *** P2
      GSBP0                       ; Display program title and initialize memory.
