@@ -80,16 +80,30 @@ LBL1 PAUSE " AR2F steps"
 
 *** P4
 
-     GSBP0 
-     "Archimedes" PAUSE 
-     6 Min00 
-     1 Min01
-LBL0 1 M+2F 
-     MR01 × MR00 ÷ 2 = Min02 "#" MR2F 
-     MR02 GSBP5 x=F GOTO1 
-     MR00 × 2 = Min00 
-     MR01 ÷ ( 2 + ( 4 − MR01 x² ) √ ) √ = Min01 GOTO0
-LBL1 PAUSE " AR2F steps"
+     GSBP0                       ; Display program title and initialize memory.
+     "Archimedes" PAUSE          ; Display Pi method.
+
+     6 Min00                     ; Initial sides N = 6 in M00
+     1 Min01                     ; Initial side length s = 1 in M01
+
+LBL0                             ; Start of loop.
+     1 M+2F                      ; Update step counter.
+     MR01 × MR00 ÷ 2 =           ; Calculate Pi estimate (s * N) / 2
+     Min02                       ; Save this for comparing to Pi.
+     "#"                         ; Display current approximation.
+     MR2F                        ; Display current step if HLT button is pressed.
+     MR02 GSBP5                  ; Reduce Pi to 7 sig digits.
+     x=F GOTO1                   ; Compare to Pi to target, and exit when they match.
+     MR00 × 2 =                  ; Double the number of sides. N = N * 2
+     Min00
+     MR01 ÷ (                    ; Calculate s / sqrt(2 + sqrt(4 - s^2))
+     2 + ( 4 − MR01 x² ) √ 
+     ) √ = 
+     Min01                       ; Save new side length s in M01
+     GOTO0                       ; Repeat loop.
+
+LBL1 
+     PAUSE " AR2F steps"         ; Show number of steps to reach Pi.
 
 *** P5
 
