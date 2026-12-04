@@ -38,7 +38,7 @@ LBL1
      9 Min06                     ; Initial best_error = 9
 
 LBL1 
-     1 M+2F                      ; Update step counter in M2F.
+     1 M+1F                      ; Update step counter in M1F.
      MR00 + MR02 = Min04         ; m_num = a + c 
      MR01 + MR03 = Min05         ; m_den = b + d
 
@@ -50,7 +50,7 @@ LBL1
      MR07 ABS Min06              ; Update new smallest |sin(mediant)| in M06.
      MR04 ÷ MR05 = Min08         ; Save current value of Pi in M08.
      "#"                         ; Display current value of Pi.
-     MR2F                        ; Display current step if HLT was pressed.
+     MR1F                        ; Display current step if HLT was pressed.
      MR08 GSBP5                  ; Reduce Pi to 7 sig digits.
      x=F GOTO4                   ; Compare to Pi to target, and exit when they match.
 
@@ -67,37 +67,43 @@ LBL3                             ; Update lower bound.
      GOTO1 
 
 LBL4                             ; Exit and display results.
-     " AR2F steps" HLT           ; Show number of steps to reach Pi.
+     " AR1F steps" HLT           ; Show number of steps to reach Pi.
      " AR04 / AR05 "             ; Show fraction equivalent of Pi.
 
 *** P3
-     GSBP0 
-     "Nilakantha" PAUSE 
+     GSBP0                       ; Display program title and initialize memory.
+     "Nilakantha" PAUSE          ; Display Pi method.
      2 Min01 
      3 Min02 Min00 
      4 Min03
-LBL0 Min1F ÷ ( MR01 × MR02 × MR03 ) = M+00 
-     1 M+2F 
-     MR00 FIX9 "#" MR2F 
-     MR00 GSBP5 x=F GOTO1 
+
+LBL0 
+     Min2F ÷ 
+     ( MR01 × MR02 × MR03 ) = 
+     M+00 
+     1 M+1F 
+     MR00 FIX9 "#" 
+     MR1F 
+     MR00 GSBP5 
+     x=F GOTO1 
      2 M+01 M+02 M+03 
-     MR1F ± GOTO0
-LBL1 PAUSE " AR2F steps"
+     MR2F ± GOTO0
+
+LBL1 
+     PAUSE " AR1F steps"
 
 *** P4
-
      GSBP0                       ; Display program title and initialize memory.
      "Archimedes" PAUSE          ; Display Pi method.
-
      6 Min00                     ; Initial sides N = 6 in M00
      1 Min01                     ; Initial side length s = 1 in M01
 
 LBL0                             ; Start of loop.
-     1 M+2F                      ; Update step counter.
+     1 M+1F                      ; Update step counter.
      MR01 × MR00 ÷ 2 =           ; Calculate Pi estimate (s * N) / 2
      Min02                       ; Save this for comparing to Pi.
      "#"                         ; Display current approximation.
-     MR2F                        ; Display current step if HLT button is pressed.
+     MR1F                        ; Display current step if HLT button is pressed.
      MR02 GSBP5                  ; Reduce Pi to 7 sig digits.
      x=F GOTO1                   ; Compare to Pi to target, and exit when they match.
      MR00 × 2 =                  ; Double the number of sides. N = N * 2
@@ -109,9 +115,8 @@ LBL0                             ; Start of loop.
      GOTO0                       ; Repeat loop.
 
 LBL1 
-     PAUSE " AR2F steps"         ; Show number of steps to reach Pi.
+     PAUSE " AR1F steps"         ; Show number of steps to reach Pi.
 
 *** P5
-
      × 10000000 =                ; FRAC function to save only 7 sig digits.
      INT ÷ 10000000 =            ; Replaces broken FRAC on calculator emulator.
