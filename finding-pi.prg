@@ -5,6 +5,7 @@ PROGRAM LIST
      π GSBP5                     ; Set Pi to 7 sig digits.
      MinF                        ; Save target Pi in M0F.
      "Piece of π " PAUSE         ; Display program title.
+     0                           ; Reset the screen if P0 was pressed.
 
 *** P1
      GSBP0                       ; Display program title and initialize memory.
