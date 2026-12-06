@@ -30,20 +30,20 @@ LBL1
 *** P2
      GSBP0                       ; Display program title and initialize memory.
      "Nilakantha" PAUSE          ; Display Pi method.
-     2 Min01 
-     3 Min02 Min04 
-     4 Min03
+     2 Min01                     ; First integer 2 in M01.
+     3 Min02 Min04               ; Second integer 3 in M02, init Pi estimate in M04.
+     4 Min03                     ; Third integer 4 in M03, init 4 to numerator in M1F.
 LBL0 
-     Min1F ÷ 
-     ( MR01 × MR02 × MR03 ) = 
-     M+04 
-     ISZ 
-     MR04 FIX8 "#" 
-     MR00 
-     MR04 FIX8
-     x=F GOTO1 
-     2 M+01 M+02 M+03 
-     MR1F ± GOTO0
+     Min1F ÷                     
+     ( MR01 × MR02 × MR03 ) =    ; Compute +/- 4 / (a * b * c)
+     M+04                        ; Add result to running Pi estimate.
+     ISZ                         ; Update step counter.
+     MR04 FIX8 "#"               ; Reduce calc pi to 8 sig digits.
+     MR00                        ; Display current step if HLT was pressed.
+     MR04 FIX8                   ; Reduce calc pi to 8 sig digits.
+     x=F GOTO1                   ; Compare to Pi to target, and exit when they match.
+     2 M+01 M+02 M+03            ; Update a, b, and c in denominator.
+     MR1F ± GOTO0                ; Flip sign of numerator.
 LBL1 
      PAUSE " AR00 steps"         ; Display number of steps to reach Pi.
      HLT 0                       ; Reset display.
