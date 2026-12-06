@@ -1,7 +1,7 @@
 # Finding Pi
 <div align="center">
 
-![Screenshot of Finding Pi](finding-pi.png)
+![Screenshot of Finding Pi](piece-of-pi.png)
 </div>
 <p>I've been intrigued with the value of Pi ever since I was first introduced to the term in my Trigonometry class back in High School. The fact that it was a non-repeating, irrational number spawned my curiosity.</p><p>Sometime later I found a very simple formula, something that could easily be programed in a calculator to generate using the Taylor series expansion of the inverse tangent function, otherwise known as the Leibniz series.</p>
 
