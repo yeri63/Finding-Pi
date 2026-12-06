@@ -17,7 +17,7 @@ $$ pi = 4\sum_{n=0}^{\infty} \frac{(-1)^n}{2n+1} $$
 Program | Method | Approach | Speed
 :-:      | :-:      | :-:     | :-:
 P1 | Leibniz Series | Infinite Series | Extremely Slow
-P2 | Stern-Brocot Tree | Mediant Fractions | Slow
-P3 | Nilakantha Series | Infinite Series | Moderate
+P2 | Nilakantha Series| Infinite Series  | Slow
+P3 | Stern-Brocot Tree | Mediant Fractions | Moderate
 P4 | Archimedes Method | Doubling Polygon Sides | Fast
 </div>
