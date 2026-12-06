@@ -14,8 +14,8 @@ PROGRAM LIST
      1 Min02                     ; Initial odd denominator = 1 in M02.
      4                           ; Initial alternating signed numerator = 4 in M01.
 LBL0                             ; Start of loop.
-     Min01 ÷ MR02 = M+03         ; Add (+/- 4 / n) to running Pi sum in M03.
      ISZ                         ; Update step counter.
+     Min01 ÷ MR02 = M+03         ; Add (+/- 4 / n) to running Pi sum in M03.
      MR03 FIX8 "#"               ; Display current value of Pi.
      MR00                        ; Display current step if HLT button was pressed.
      MR03                        ; Recall calculated Pi.
@@ -34,10 +34,10 @@ LBL1
      3 Min02 Min04               ; Second integer 3 in M02, init Pi estimate in M04.
      4 Min03                     ; Third integer 4 in M03, init 4 to numerator in M1F.
 LBL0 
+     ISZ                         ; Update step counter.
      Min1F ÷                     
      ( MR01 × MR02 × MR03 ) =    ; Compute +/- 4 / (a * b * c)
      M+04                        ; Add result to running Pi estimate.
-     ISZ                         ; Update step counter.
      MR04 FIX8 "#"               ; Reduce calc pi to 8 sig digits.
      MR00                        ; Display current step if HLT was pressed.
      MR04 FIX8                   ; Reduce calc pi to 8 sig digits.
